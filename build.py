@@ -419,7 +419,7 @@ def footer(math=False, scripts=""):
   <div class="wrap foot-inner">
     <div class="foot-brand">{esc(SITE['name'])}</div>
     <div class="foot-meta">
-      © <span data-year>{date.today().year}</span> {esc(SITE['full_name'])} · Built from scratch — a latent-space observatory. {links}
+      © <span data-year>{date.today().year}</span> {esc(SITE['full_name'])}{(' · ' + links) if links else ''}
     </div>
   </div>
 </footer>
