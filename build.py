@@ -332,7 +332,7 @@ def head(title, desc, canonical, math=False):
 <meta property="og:description" content="{esc_attr(desc)}">
 <meta property="og:url" content="{esc_attr(canonical)}">
 <meta property="og:image" content="{esc_attr(OG_IMAGE)}">
-<meta property="og:site_name" content="{esc_attr(SITE['name'])}">
+<meta property="og:site_name" content="{esc_attr(SITE.get('site_title') or SITE['name'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc_attr(title)}">
 <meta name="twitter:description" content="{esc_attr(desc)}">
@@ -419,7 +419,7 @@ def footer(math=False, scripts=""):
   <div class="wrap foot-inner">
     <div class="foot-brand">{esc(SITE['name'])}</div>
     <div class="foot-meta">
-      © <span data-year>{date.today().year}</span> {esc(SITE['full_name'])}{(' · ' + links) if links else ''}
+      © <span data-year>{date.today().year}</span> {esc(SITE['full_name'])}{(' · ' + esc(SITE['site_title'])) if SITE.get('site_title') else ''}{(' · ' + links) if links else ''}
     </div>
   </div>
 </footer>
