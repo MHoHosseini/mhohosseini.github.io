@@ -1,6 +1,6 @@
 {
   "pdf": "assets/cv/Curriculum_Vitae.pdf",
-  "note": "Items marked with a dashed border are editable placeholders — confirm or replace them. Nothing here is invented; uncertain facts are left blank on purpose. See the content checklist in README.md.",
+  "note": "",
   "profile": {
     "name": "Seyed MohammadHossein Hosseini Dastjae",
     "label": "M.Sc. Computer Science (Padova) — toward pure mathematics & generative models",
@@ -19,46 +19,159 @@
           "org": "University of Padova",
           "location": "Padua, Italy",
           "details": [
-            "Focusing coursework and projects toward mathematics — optimal transport, generative models, and the analysis of stochastic dynamics.",
-            "Deep-learning challenge work on optimal-transport flow matching (see Projects)."
+            "Focus: generative models, optimal transport, and the analysis of stochastic dynamics.",
+            "Ongoing courses: Differential Geometry, Functional Analysis, Stochastic Analysis."
           ],
           "todo": false
         },
         {
-          "period": "— 2023",
+          "period": "Sep 2017 — Jul 2023",
           "title": "B.Sc. in Computer Engineering",
           "org": "University of Isfahan",
           "location": "Isfahan, Iran",
           "details": [
-            "Thesis: a verification system built around a generative image-enhancement pipeline.",
-            "Undergraduate focus on statistical inference and generative modeling."
+            "Thesis: image enhancement via generative modeling in accessibility systems — graded 20/20.",
+            "Thesis & internship advisor: Dr. Mahvash Mohammadi.",
+            "Transferred from Electrical Engineering to Computer Engineering in Sep 2019."
           ],
           "todo": false
         }
       ]
     },
     {
-      "title": "Research & Projects",
+      "title": "Research Experience",
       "type": "timeline",
       "items": [
         {
-          "period": "2026",
-          "title": "Optimal-transport flow matching for traffic forecasting",
-          "org": "University of Padova — Deep Learning challenge",
-          "location": "",
+          "period": "Mar 2023 — Sep 2024",
+          "title": "Research Assistant — Generative Models in Time-series Data & Business Analytics",
+          "org": "University of Southampton (Dr. S. Barak)",
+          "location": "Remote",
           "details": [
-            "A generative OT conditional-flow-matching model stacked on a seasonal anchor and a Transformer trunk, with honest-holdout arbitration."
+            "Remote research on forecasting and generation of time-series data.",
+            "Developed the time-series generation and generative feature-extraction modules of the MetaTS package (SDE-agnostic generative model).",
+            "Supervised research on conditional generative models for time-series data to build better generative forecasters."
           ],
           "todo": false
         },
         {
-          "period": "2024 — present",
-          "title": "Generative models for time-series data",
-          "org": "Collaborative research",
+          "period": "Dec 2022 — Jul 2023",
+          "title": "B.Sc. Thesis — Image Enhancement via Generative Modeling",
+          "org": "University of Isfahan",
           "location": "",
           "details": [
-            "Extending the score-based SDE framework of diffusion models toward time-series data (manuscript in preparation).",
-            "Diffusion-based meta-learning for retail forecasting (submitted to EJOR)."
+            "Analysed diffusion and flow-based generative models for image enhancement.",
+            "Implemented a VAE-based method (LUD-VAE) to generate corrupted images for downstream coupled-input tasks.",
+            "Applied DDPM and Low-Light Flow (LLFlow) to restore image corruption."
+          ],
+          "todo": false
+        }
+      ]
+    },
+    {
+      "title": "Selected Projects",
+      "type": "timeline",
+      "items": [
+        {
+          "period": "2026",
+          "title": "Optimal-Transport Flow Matching for Traffic Forecasting",
+          "org": "University of Padova — Deep Learning challenge",
+          "location": "",
+          "details": [
+            "Long-horizon traffic forecasting for 66 sensors in Padova, posed generatively since MAE is minimized by the conditional median.",
+            "Seasonal anchor and shared Transformer trunk, with a median-aligned residual head and an optimal-transport conditional flow-matching head.",
+            "Per-cell median of sampled trajectories, with honest-holdout arbitration and stacking over five seeds."
+          ],
+          "todo": false
+        },
+        {
+          "period": "2026",
+          "title": "Flow-Matching Voice Conversion",
+          "org": "Speech Technologies course (Prof. A. Brutti)",
+          "location": "",
+          "details": [
+            "Non-parallel voice conversion: a 7.8M-parameter DiT generator on frozen WavLM content and ECAPA speaker embeddings.",
+            "Compared flow matching, OT-CFM, MeanFlow, diffusion (DDIM) and Schrödinger-bridge matching on one backbone at equal compute.",
+            "Information perturbation and classifier-free guidance for disentanglement; 5.6% WER vs. 19.8% for the kNN-VC baseline."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Score-based Generative Modeling",
+          "org": "University of Isfahan — graduate Pattern Recognition course",
+          "location": "",
+          "details": [
+            "Score-matching Langevin dynamics on CIFAR-10, SDE-based diffusion on the Church dataset, and maximum-likelihood training of score-based diffusion on MNIST."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Variational Inference",
+          "org": "University of Isfahan — Research & Presentation Methods course",
+          "location": "",
+          "details": [
+            "Survey and presentations on black-box and stochastic variational inference; implemented mean-field and automatic-differentiation VI."
+          ],
+          "todo": false
+        }
+      ]
+    },
+    {
+      "title": "Industry Experience",
+      "type": "timeline",
+      "items": [
+        {
+          "period": "Mar 2022 — Oct 2022",
+          "title": "Machine Learning Intern",
+          "org": "Partotech Samaneh",
+          "location": "",
+          "details": [
+            "Sentiment analysis of user feedback using BiLSTM.",
+            "Built a pipeline for semantic extraction of newspaper articles by integrating YOLO and BERT-based models."
+          ],
+          "todo": false
+        }
+      ]
+    },
+    {
+      "title": "Teaching",
+      "type": "timeline",
+      "items": [
+        {
+          "period": "Aug 2021 — Mar 2022",
+          "title": "Instructor — Deep Learning with PyTorch",
+          "org": "University of Isfahan",
+          "location": "Online course",
+          "details": [
+            "Chosen by the Computer Engineering faculty to teach an online course on practical deep learning.",
+            "Covered deep learning for vision and language, and models such as VAEs, GANs, normalizing flows and deep equilibrium models."
+          ],
+          "todo": false
+        },
+        {
+          "period": "Spring 2021",
+          "title": "Teaching Assistant — Advanced Programming (Java)",
+          "org": "University of Isfahan",
+          "location": "",
+          "details": ["Held lab classes and selected and graded homework for the course taught by Prof. R. Ramezani."],
+          "todo": false
+        }
+      ]
+    },
+    {
+      "title": "Volunteer Work",
+      "type": "timeline",
+      "items": [
+        {
+          "period": "Feb 2021 — present",
+          "title": "Mentor",
+          "org": "University of Isfahan Artificial Intelligence (UIAI) Community",
+          "location": "",
+          "details": [
+            "Machine learning and mathematics mentor for computer engineering students.",
+            "Writing articles on ML theory and pure mathematics in ML for the UIAI Digest."
           ],
           "todo": false
         }
@@ -75,57 +188,21 @@
       ]
     },
     {
-      "title": "Teaching",
-      "type": "timeline",
-      "items": [
-        {
-          "period": "",
-          "title": "Instructor — Deep Learning with PyTorch",
-          "org": "University of Isfahan",
-          "location": "Online course",
-          "details": ["Designed and taught an end-to-end deep-learning course in PyTorch."],
-          "todo": false
-        },
-        {
-          "period": "",
-          "title": "Teaching Assistant — Advanced Programming Concepts (Java)",
-          "org": "University of Isfahan",
-          "location": "",
-          "details": ["Supported an undergraduate course on object-oriented programming and software engineering in Java."],
-          "todo": false
-        }
-      ]
-    },
-    {
       "title": "Technical Skills",
       "type": "skills",
       "groups": [
-        { "label": "Programming", "items": ["Python", "PyTorch", "NumPy / SciPy", "Java"] },
-        { "label": "Machine Learning", "items": ["Generative models", "Diffusion & flow matching", "Optimal transport", "Variational inference"] },
-        { "label": "Mathematics", "items": ["Analysis & functional analysis", "Differential geometry", "Probability & stochastic calculus", "Topology"] }
+        { "label": "Programming", "items": ["Python", "Java", "C++"] },
+        { "label": "Frameworks", "items": ["PyTorch", "PyTorch Lightning", "JAX", "TensorFlow", "Scikit-Learn"] },
+        { "label": "Generative Models", "items": ["Diffusion & score-based models", "Flow matching", "Normalizing flows", "Variational models"] },
+        { "label": "Mathematics", "items": ["Analysis & functional analysis", "Differential geometry", "Probability & stochastic calculus", "Optimal transport"] }
       ]
     },
     {
       "title": "Languages",
       "type": "list",
       "items": [
-        "Persian — native (confirm)",
-        "English — professional working proficiency (confirm)"
-      ],
-      "todo": true
-    },
-    {
-      "title": "Awards & Honors",
-      "type": "timeline",
-      "items": [
-        {
-          "period": "",
-          "title": "Add awards, scholarships, or honors",
-          "org": "",
-          "location": "",
-          "details": ["List any competition results, scholarships, or academic honors here."],
-          "todo": true
-        }
+        "Persian — native",
+        "English — full professional proficiency (TOEFL iBT 111)"
       ]
     }
   ]

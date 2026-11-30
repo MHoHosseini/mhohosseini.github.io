@@ -197,7 +197,6 @@ Same idea — everything is in the `data/` folder:
 | Your bio / intro              | `data/about.json`         |
 | Research areas                | `data/research.json`      |
 | Projects                      | `data/projects.json`      |
-| Publications                  | `data/publications.json`  |
 | Teaching                      | `data/teaching.json`      |
 | CV timeline                   | `data/cv.json`            |
 | Name, email, links, photo     | `data/site.json`          |

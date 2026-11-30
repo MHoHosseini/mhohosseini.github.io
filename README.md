@@ -61,7 +61,6 @@ only on project pages that contain equations.
 │   ├── about.json        #   homepage bio + quick facts
 │   ├── research.json     #   the 6 "Research Universe" cards
 │   ├── projects.json     #   all projects + their detail pages
-│   ├── publications.json #   papers / manuscripts
 │   ├── teaching.json     #   courses
 │   ├── news.json         #   news feed
 │   ├── cv.json           #   CV timeline
@@ -80,7 +79,7 @@ only on project pages that contain equations.
 ```
 
 Pages generated: `/`, `/research/`, `/projects/`, `/projects/<slug>/` (one per
-project), `/publications/`, `/teaching/`, `/blog/`, `/blog/<slug>/` (one per
+project), `/teaching/`, `/blog/`, `/blog/<slug>/` (one per
 post), `/cv/`, plus `404.html`, `sitemap.xml`, `robots.txt`, `favicon.svg`, and
 `.nojekyll`.
 
@@ -151,24 +150,6 @@ Append an object to `data.projects` in `data/projects.json`:
   also controls the filter buttons and their order).
 - `featured: true` also shows the project on the homepage.
 - Put the diagram image in `assets/img/` first.
-
-### Add a publication
-
-Append to `data.publications` in `data/publications.json` (newest first):
-
-```json
-{
-  "id": "unique-key", "title": "…", "year": 2025,
-  "authors": [ { "name": "S. M. Hosseini D.", "me": true }, { "name": "Co-Author" } ],
-  "venue": "NeurIPS 2025", "status": "Accepted",
-  "selected": true,
-  "tags": ["Diffusion"], "abstract": "…",
-  "links": { "pdf": "", "arxiv": "", "code": "", "blog": "" }
-}
-```
-
-`"me": true` highlights your name in cyan; `selected: true` stars it and shows
-it on the homepage.
 
 ### Add a blog post
 
@@ -274,8 +255,6 @@ Nothing below was invented; uncertain facts were left blank or clearly flagged.
 - [ ] **CV placeholders** (`data/cv.json`, dashed “to add” items): graduate
       study, advisor/lab, awards/honors, exact dates, and confirm **Languages**
       (Persian / English levels are guesses).
-- [ ] **Publications** — add PDF / arXiv / code links as they appear; confirm
-      author-name formatting and co-author **S. Barak**’s preferred display.
 - [ ] **Projects** — add your own **code repo** links (`links.code`); each
       project currently links only to the seminal reference paper.
 - [ ] **B.Sc. thesis** wording — confirm it in `data/cv.json` and the 2023 news

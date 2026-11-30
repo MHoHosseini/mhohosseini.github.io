@@ -17,7 +17,7 @@
       "accent": "cyan",
       "summary": "The geometry of moving one distribution onto another — Wasserstein geometry, couplings, and transport as the backbone of modern generative flows.",
       "detail": "Optimal transport gives distributions a geometry. I'm especially interested in OT couplings that straighten generative paths — conditional flow matching with minibatch OT — and in the analytic side: Wasserstein gradient flows and their link to diffusion.",
-      "projects": ["padova-traffic-ot-flow", "normalizing-flows"]
+      "projects": ["padova-traffic-ot-flow", "flow-matching-voice-conversion", "normalizing-flows"]
     },
     {
       "id": "generative-models",
@@ -26,7 +26,7 @@
       "accent": "violet",
       "summary": "Learning to sample complex distributions — diffusion, flow matching, normalizing flows, and latent-variable models.",
       "detail": "How do we turn noise into structure? I work across diffusion, flow matching, and exact-likelihood flows, with a bias toward the probabilistic and dynamical principles beneath the architectures.",
-      "projects": ["padova-traffic-ot-flow", "probabilistic-diffusion", "implicit-diffusion", "normalizing-flows"]
+      "projects": ["padova-traffic-ot-flow", "flow-matching-voice-conversion", "probabilistic-diffusion", "implicit-diffusion", "normalizing-flows"]
     },
     {
       "id": "stochastic-processes",
@@ -35,7 +35,7 @@
       "accent": "cyan",
       "summary": "Generation as integrating a stochastic differential equation — and the search for processes better matched to data.",
       "detail": "The score-based view recasts generation as a reverse-time SDE. I'm interested in which stochastic processes — and which geometries on their paths — are analytically and topologically better suited to real, structured data.",
-      "projects": ["probabilistic-diffusion", "implicit-diffusion"]
+      "projects": ["flow-matching-voice-conversion", "probabilistic-diffusion", "implicit-diffusion"]
     },
     {
       "id": "differential-geometry",

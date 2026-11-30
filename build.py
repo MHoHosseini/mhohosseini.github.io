@@ -40,7 +40,6 @@ SITE = load("site")
 ABOUT = load("about")
 RESEARCH = load("research")
 PROJECTS = load("projects")
-PUBS = load("publications")
 TEACHING = load("teaching")
 NEWS = load("news")
 CV = load("cv")
@@ -298,7 +297,6 @@ NAV_ITEMS = [
     ("Home", "/", "home"),
     ("Research", "/research/", "research"),
     ("Projects", "/projects/", "projects"),
-    ("Publications", "/publications/", "publications"),
     ("Teaching", "/teaching/", "teaching"),
     ("Blog", "/blog/", "blog"),
     ("CV", "/cv/", "cv"),
@@ -471,32 +469,6 @@ def project_card(p):
   </div>
 </article>"""
 
-def pub_item(p):
-    authors = ", ".join(
-        (f'<span class="me">{esc(a["name"])}</span>' if a.get("me") else esc(a["name"]))
-        for a in p["authors"])
-    star = '<span class="selected-star">★ selected</span>' if p.get("selected") else ""
-    tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in p.get("tags", []))
-    foot = f'<span class="pub-status">{esc(p["status"])}</span>' if p.get("status") else ""
-    for k, label in [("pdf", "PDF"), ("arxiv", "arXiv"), ("code", "Code"), ("blog", "Blog")]:
-        u = p["links"].get(k)
-        if u:
-            foot += f'<a class="pub-link" href="{esc_attr(u)}" target="_blank" rel="noopener">{label}</a>'
-    foot += tags
-    ab = ""
-    if p.get("abstract"):
-        ab = f'<p class="pub-abstract">{esc(p["abstract"])}</p>'
-    return f"""<article class="pub-item reveal">
-  <div class="pub-year">{esc(p['year'])}{star}</div>
-  <div>
-    <h3 class="pub-title">{esc(p['title'])}</h3>
-    <div class="pub-authors">{authors}</div>
-    <div class="pub-venue">{esc(p['venue'])}</div>
-    {ab}
-    <div class="pub-foot">{foot}</div>
-  </div>
-</article>"""
-
 
 # --------------------------------------------------------------------------- #
 #  Pages
@@ -610,17 +582,6 @@ def page_home():
   <div class="proj-grid">{fcards}</div>
 </section>"""
 
-    # selected publications
-    sel = [p for p in PUBS["publications"] if p.get("selected")]
-    pitems = "".join(pub_item(p) for p in sel)
-    pubs = f"""<section class="wrap" id="pubs">
-  <div class="home-sub-head">
-    <div class="section-head reveal"><span class="eyebrow">Publications</span><h2>Selected writing</h2></div>
-    <a class="view-all reveal" href="/publications/">All publications {icon('arrow')}</a>
-  </div>
-  <div class="pub-list">{pitems}</div>
-</section>"""
-
     # writing (blog teaser)
     writing = ""
     if BLOG:
@@ -645,7 +606,7 @@ def page_home():
     contact = contact_section()
 
     body = (trailer + hero + '<div class="wrap"><hr class="divider"></div>'
-            + about + research + projects + pubs + writing + news + contact)
+            + about + research + projects + writing + news + contact)
     return (head(f"{SITE['full_name']} — {SITE['role']}", SITE["description"], BASE_URL + "/")
             + body + footer(scripts='<script src="/assets/js/dynamics.js" defer></script>'))
 
@@ -788,23 +749,6 @@ def page_project_detail(p, prev_p, next_p):
             + body + footer(math=True))
 
 
-def page_publications():
-    pubs = sorted(PUBS["publications"], key=lambda x: x["year"], reverse=True)
-    items = "".join(pub_item(p) for p in pubs)
-    body = f"""<section class="wrap" style="padding-top:calc(var(--nav-h) + 4rem)">
-  <div class="section-head reveal">
-    <span class="eyebrow">Publications</span>
-    <h2>Papers &amp; manuscripts</h2>
-    <p>{esc(PUBS['note'])}</p>
-  </div>
-  <div class="pub-list">{items}</div>
-</section>"""
-    return (head(f"Publications — {SITE['name']}",
-                 "Publications and manuscripts on diffusion models, SDEs, and generative modeling for time-series data.",
-                 BASE_URL + "/publications/")
-            + body + footer())
-
-
 def page_teaching():
     cards = ""
     for t in sorted(TEACHING["teaching"], key=lambda x: x.get("importance", 99)):
@@ -869,6 +813,7 @@ def page_cv():
         sections += f'<div class="cv-section reveal"><h2><span class="idx">{idx:02d}</span> {esc(sec["title"])}</h2>{inner}</div>'
 
     prof = CV["profile"]
+    cv_note = f'<div class="cv-note reveal">⚑ {esc(CV["note"])}</div>' if CV.get("note") else ""
     body = f"""<section class="wrap" style="padding-top:calc(var(--nav-h) + 4rem)">
   <div class="cv-head reveal">
     <div>
@@ -881,7 +826,7 @@ def page_cv():
     </div>
   </div>
   <p class="muted reveal" style="max-width:44rem">{esc(prof['summary'])}</p>
-  <div class="cv-note reveal">⚑ {esc(CV['note'])}</div>
+  {cv_note}
   {sections}
 </section>"""
     return (head(f"CV — {SITE['name']}",
@@ -995,7 +940,6 @@ def main():
     write("index.html", page_home())
     write("research/index.html", page_research())
     write("projects/index.html", page_projects())
-    write("publications/index.html", page_publications())
     write("teaching/index.html", page_teaching())
     write("cv/index.html", page_cv())
     write("404.html", page_404())
@@ -1024,7 +968,7 @@ def main():
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     urls = [(BASE_URL + "/", "1.0"), (BASE_URL + "/research/", "0.8"),
-            (BASE_URL + "/projects/", "0.9"), (BASE_URL + "/publications/", "0.8"),
+            (BASE_URL + "/projects/", "0.9"),
             (BASE_URL + "/teaching/", "0.6"), (BASE_URL + "/blog/", "0.7"),
             (BASE_URL + "/cv/", "0.6")]
     for p in ordered:
@@ -1066,7 +1010,7 @@ def main():
         missing.append("Curriculum_Vitae.pdf")
 
     # ---- report ----
-    n_pages = 8 + len(ordered) + len(BLOG)
+    n_pages = 7 + len(ordered) + len(BLOG)
     print(f"[ok] Built {n_pages} pages into {OUT}")
     print(f"     - {len(ordered)} project detail pages")
     print(f"     - {len(BLOG)} blog posts")
