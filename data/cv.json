@@ -115,6 +115,64 @@
             "Survey and presentations on black-box and stochastic variational inference; implemented mean-field and automatic-differentiation VI."
           ],
           "todo": false
+        },
+        {
+          "period": "",
+          "title": "Implementing and Assessing Approaches to Generative Modeling",
+          "org": "Generative models",
+          "location": "",
+          "details": [
+            "Denoising diffusion probabilistic and implicit models (DDPM, DDIM) generating samples from Oxford Flowers 102.",
+            "Autoregressive PixelCNN on CIFAR-10, and Real NVP normalizing flows.",
+            "GANs as implicit generative models, and energy-based GANs as a fix for some of their shortcomings; VAEs for a regularized latent space."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Scheduling as Job-Shop Optimization",
+          "org": "University of Isfahan — Real-Time Systems course",
+          "location": "",
+          "details": [
+            "Posed real-time operating-system scheduling as a job-shop scheduling problem solved with meta-heuristics.",
+            "Presented Deep Lagrangian Networks and genetic algorithms as solutions."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Artificial Intelligence Algorithms",
+          "org": "University of Isfahan — Artificial Intelligence course",
+          "location": "",
+          "details": [
+            "Permutation genetic algorithm with a deletion mutation to find the best permutation subset of a set.",
+            "Q-learning agent for a non-deterministic, constrained grid world, and value iteration for large grid-based MDPs; exploratory data analysis on several datasets."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Deep Learning Projects",
+          "org": "Attention, graphs and uncertainty",
+          "location": "",
+          "details": [
+            "Vision Transformer (ViT) built from scratch and tested on CIFAR-10.",
+            "Graph attention (GAT) and graph convolution (GCN) networks on the Cora dataset.",
+            "Dropout for uncertainty in neural-network predictions on MNIST, and T5 for summarization on CNN/Daily Mail."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Machine Learning Projects",
+          "org": "Classical methods",
+          "location": "",
+          "details": [
+            "Persistent homology for shape classification from image structure.",
+            "K-means, K-modes, spectral clustering and fuzzy C-means for segmentation and customer grouping.",
+            "Gaussian process regression for uncertainty, SVMs for linearly and non-linearly separable data, and an optimal Bayes classifier via density estimation."
+          ],
+          "todo": false
         }
       ]
     },
