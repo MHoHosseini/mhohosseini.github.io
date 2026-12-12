@@ -2,13 +2,14 @@
 title: Two hidden modes: what a noisy classification challenge taught me
 date: 2026-12-12
 tags: machine learning, classification, mixture models, model evaluation
-description: How reading a shallow decision tree revealed a hidden two-mode structure in a quality-control dataset, and why bigger models stopped helping after that.
+description: How reading a shallow decision tree revealed a hidden two-mode structure in a quality-control dataset, why bigger models stopped helping after that, and why first place came down to three test rows.
 math: true
 ---
 
 My Machine Learning course at Padova ran a small classroom challenge, and I want to walk you
-through how I approached it. Not because the final number is impressive, but because the
-lesson surprised me. **The improvement came from looking at the data, not from bigger models.**
+through how I approached it. My entry finished **first** on the final leaderboard, but that isn't
+really the story: the margin was tiny, and the lesson surprised me more than the result.
+**The improvement came from looking at the data, not from bigger models.**
 
 The task: a factory measures 12 sensor readings for each manufactured component, and you have
 to predict whether the component **passes** ($+1$) or **fails** ($-1$) its quality check.
@@ -161,6 +162,21 @@ of one idea:
 1. The sparse logistic regression + LightGBM ensemble, my most stable model.
 2. The sparse logistic regression on its own: nearly as good, and the one I can actually explain.
 3. The ten-model stack, as a last attempt at a few extra correct answers.
+
+## How it went
+
+The hidden labels were released after the deadline. My best file scored **77.30%** on the 2,000
+test components, which put it **first** on the class leaderboard.
+
+Two things about that number are worth saying out loud.
+
+- **It is higher than my cross-validated estimates of about 75.5–76%.** Part of that is expected: the final models were trained on all 3,000 rows instead of the 2,400 in each CV fold, and the learning curve was still rising. The rest is ordinary luck: with a standard error of about one point, landing 1–1.5 points above the CV estimate is nothing unusual. It also falls inside the 76–80% range I estimated for the ceiling.
+- **The margin was tiny.** The next three entries scored 77.15%, 77.10% and 77.05%. On 2,000 rows, 77.30% against 77.15% is 1,546 against 1,543 correct answers: **three components**.
+
+Three components is far inside the noise I computed above. So I read the top of the leaderboard
+as a near-tie among several strong entries, with the order decided by which 2,000 rows happened
+to land in the test set. I'm happy with first place, but the more useful lesson is that the noise
+analysis had already told me, before the labels came out, that the race would be this close.
 
 ## What I'm taking away
 
