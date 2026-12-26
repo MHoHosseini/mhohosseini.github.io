@@ -43,6 +43,7 @@ PROJECTS = load("projects")
 TEACHING = load("teaching")
 NEWS = load("news")
 CV = load("cv")
+TUTORING = load("tutoring")
 
 BASE_URL = SITE["url"].rstrip("/")
 OG_IMAGE = BASE_URL + "/assets/img/prof_pic.jpg"
@@ -264,6 +265,12 @@ def icon(name):
     p = {
         "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
         "arrow-ur": '<path d="M7 17L17 7M8 7h9v9"/>',
+        "plus": '<path d="M12 5v14M5 12h14"/>',
+        "minus": '<path d="M5 12h14"/>',
+        "close": '<path d="M6 6l12 12M18 6L6 18"/>',
+        "fit": '<path d="M12 4l9 5-9 5-9-5 9-5zM3 14l9 5 9-5"/>',
+        "pause": '<path d="M9 6v12M15 6v12"/>',
+        "play": '<path d="M8 5l11 7-11 7V5z"/>',
         "arrow-l": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
         "download": '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
         "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -298,6 +305,7 @@ NAV_ITEMS = [
     ("Research", "/research/", "research"),
     ("Projects", "/projects/", "projects"),
     ("Teaching", "/teaching/", "teaching"),
+    ("Tutoring", "/tutoring/", "tutoring"),
     ("Blog", "/blog/", "blog"),
     ("CV", "/cv/", "cv"),
 ]
@@ -389,7 +397,8 @@ def ld_person():
 def navbar(active):
     items = ""
     for label, href, key in NAV_ITEMS:
-        cls = ' class="active"' if key == active else ""
+        names = (["active"] if key == active else []) + (["nav-tutoring"] if key == "tutoring" else [])
+        cls = f' class="{" ".join(names)}"' if names else ""
         items += f'<li><a href="{href}"{cls}>{label}</a></li>'
     return f"""<nav class="nav" aria-label="Primary">
   <div class="nav-inner">
@@ -777,6 +786,81 @@ def page_teaching():
             + body + footer())
 
 
+def tutoring_cta(cls="btn btn-primary"):
+    """Booking button: the Preply profile once its link is in tutoring.json, email until then."""
+    url = TUTORING.get("preply_url", "").strip()
+    if url:
+        return f'<a class="{cls}" href="{esc_attr(url)}" target="_blank" rel="noopener">Book on Preply {icon("arrow-ur")}</a>'
+    mail = f"mailto:{SITE['email']}?subject="
+    return f'<a class="{cls}" href="{esc_attr(mail)}Tutoring" data-mail="{esc_attr(mail)}">{icon("mail")} Ask about a lesson</a>'
+
+
+_PROPER = ("Gaussian", "Bayesian", "Brownian", "Markov", "Itô", "Monge", "Wasserstein", "Sinkhorn",
+           "Python", "NumPy")
+
+def topic_line(topics):
+    """Join topics into one sentence, lower-casing all but proper nouns and acronyms."""
+    out = [topics[0]] + [x if x.startswith(_PROPER) or not x[1:2].islower() else x[0].lower() + x[1:]
+                         for x in topics[1:]]
+    return "; ".join(out) + "."
+
+
+def page_tutoring():
+    t = TUTORING
+    data = json.dumps({k: t[k] for k in ("title", "lobby", "wings", "visitors")}, ensure_ascii=False).replace("</", "<\\/")
+    wings = ""
+    for w in t["wings"]:
+        rows = ""
+        for r in w["rooms"]:
+            rows += f"""<li><a class="dir-room" href="#{esc_attr(r['id'])}">
+        <canvas data-room="{esc_attr(r['id'])}" width="150" height="94" aria-hidden="true"></canvas>
+        <span class="dir-text"><strong>{esc(r['name'])}</strong><span class="dir-level">{esc(r['level'])}</span>
+        <span class="dir-topics">{esc(topic_line(r['topics']))}</span></span>
+      </a></li>"""
+        wings += f'<section class="dir-wing" aria-labelledby="wing-{w["id"]}"><h3 id="wing-{w["id"]}">{esc(w["name"])}</h3><ul>{rows}</ul></section>'
+
+    body = f"""<div class="floor-stage">
+  <canvas id="floor" tabindex="0" role="img" aria-label="An animated isometric floor plan. Each room shows one subject I teach. The same rooms are listed as links in the directory below."></canvas>
+  <div class="floor-intro">
+    <h1>{esc(t['title'])}</h1>
+    <p>{esc(t['intro'])}</p>
+  </div>
+  <p class="floor-hint">Drag to look around. Choose a room to step inside.</p>
+  <div class="floor-tag" hidden></div>
+  <div class="floor-bubble" role="status" hidden></div>
+  <div class="floor-tools" role="group" aria-label="Floor view">
+    <button type="button" data-act="in" aria-label="Zoom in">{icon('plus')}</button>
+    <button type="button" data-act="out" aria-label="Zoom out">{icon('minus')}</button>
+    <button type="button" data-act="home" aria-label="Show the whole floor">{icon('fit')}</button>
+    <button type="button" data-act="play" aria-label="Pause the animation"><span class="i-pause">{icon('pause')}</span><span class="i-play">{icon('play')}</span></button>
+  </div>
+  <aside class="floor-panel" aria-label="Room details" hidden>
+    <button type="button" class="fp-close" aria-label="Leave this room">{icon('close')}</button>
+    <div class="fp-body"></div>
+    <div class="fp-foot">
+      {tutoring_cta("btn btn-primary fp-cta")}
+      <div class="fp-tour"><a class="fp-prev" href="#" aria-label="Previous room">{icon('arrow-l')}</a><a class="fp-next" href="#" aria-label="Next room"><span></span> {icon('arrow')}</a></div>
+    </div>
+  </aside>
+</div>
+<section class="wrap floor-directory" id="directory">
+  <h2>Directory</h2>
+  <p class="dir-intro">Pick a room and the floor above will take you there.</p>
+  {wings}
+  <div class="dir-end">
+    <div><h3>Not sure which room you need?</h3>
+    <p>Tell me what you're studying and where you're stuck, and I'll suggest where to start.</p></div>
+    {tutoring_cta()}
+  </div>
+</section>
+<script type="application/json" id="floor-data">{data}</script>"""
+    names = ", ".join(r["name"] for w in t["wings"] for r in w["rooms"])
+    return (head(f"Tutoring — {SITE['name']}",
+                 f"One-to-one tutoring with {SITE['short_name']}: {names}.",
+                 BASE_URL + "/tutoring/")
+            + body + footer(scripts='<script src="/assets/js/floor.js" defer></script>'))
+
+
 def page_cv():
     sections = ""
     idx = 0
@@ -941,6 +1025,7 @@ def main():
     write("research/index.html", page_research())
     write("projects/index.html", page_projects())
     write("teaching/index.html", page_teaching())
+    write("tutoring/index.html", page_tutoring())
     write("cv/index.html", page_cv())
     write("404.html", page_404())
 
@@ -969,7 +1054,8 @@ def main():
 
     urls = [(BASE_URL + "/", "1.0"), (BASE_URL + "/research/", "0.8"),
             (BASE_URL + "/projects/", "0.9"),
-            (BASE_URL + "/teaching/", "0.6"), (BASE_URL + "/blog/", "0.7"),
+            (BASE_URL + "/teaching/", "0.6"), (BASE_URL + "/tutoring/", "0.9"),
+            (BASE_URL + "/blog/", "0.7"),
             (BASE_URL + "/cv/", "0.6")]
     for p in ordered:
         urls.append((BASE_URL + f"/projects/{p['id']}/", "0.6"))
@@ -981,7 +1067,7 @@ def main():
     (OUT / "assets" / "css").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy2(SRC / "css" / "site.css", OUT / "assets" / "css" / "site.css")
-    for js in ("cosmos.js", "app.js", "dynamics.js"):
+    for js in ("cosmos.js", "app.js", "dynamics.js", "floor.js"):
         shutil.copy2(SRC / "js" / js, OUT / "assets" / "js" / js)
 
     # ---- copy images: every file in assets/img (so blog/news images "just work") ----
@@ -1010,7 +1096,7 @@ def main():
         missing.append("Curriculum_Vitae.pdf")
 
     # ---- report ----
-    n_pages = 7 + len(ordered) + len(BLOG)
+    n_pages = 8 + len(ordered) + len(BLOG)
     print(f"[ok] Built {n_pages} pages into {OUT}")
     print(f"     - {len(ordered)} project detail pages")
     print(f"     - {len(BLOG)} blog posts")

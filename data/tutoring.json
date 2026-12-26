@@ -1,0 +1,287 @@
+{
+  "preply_url": "",
+  "preply_note": "Paste your Preply profile link into preply_url. While it is empty, every booking button falls back to email.",
+  "title": "The Tutoring Deck",
+  "intro": "One floor of the Latent-Space Observatory, where every room is something I can teach you.",
+  "lobby": {
+    "id": "lobby",
+    "name": "Lobby",
+    "lede": "Hi, I'm Mamad. I study computer science in Padova, and I taught deep learning at the University of Isfahan. Pick a room and I'll show you what we'd do in it.",
+    "topics": [
+      "Mathematics is the back row, from calculus to the geometry of curved spaces",
+      "Machine learning is the middle row, from a first classifier to diffusion models",
+      "Programming and TOEFL are down here, next to the front desk"
+    ],
+    "why": "M.Sc. student in Computer Science at the University of Padova, B.Sc. in Computer Engineering from the University of Isfahan."
+  },
+  "wings": [
+    {
+      "id": "maths",
+      "name": "Mathematics",
+      "rooms": [
+        {
+          "id": "calculus",
+          "name": "Calculus & Analysis",
+          "level": "School to undergraduate",
+          "lede": "Limits, slopes and areas, drawn first and proved second.",
+          "topics": [
+            "Limits and continuity",
+            "Derivatives and optimisation",
+            "Integrals and series",
+            "Multivariable calculus and gradients",
+            "Epsilon-delta proofs and first steps in real analysis"
+          ],
+          "why": "Analysis sits at the centre of what I study. I'm taking Functional Analysis in Padova right now."
+        },
+        {
+          "id": "linear-algebra",
+          "name": "Linear Algebra",
+          "level": "School to undergraduate",
+          "lede": "See what a matrix does to space before you multiply a single row.",
+          "topics": [
+            "Vectors, bases and change of basis",
+            "Matrices as transformations",
+            "Determinants and rank",
+            "Eigenvalues and diagonalisation",
+            "SVD, PCA and least squares"
+          ],
+          "why": "Every model I've built runs on it, so I teach it with the applications attached."
+        },
+        {
+          "id": "probability",
+          "name": "Probability & Statistics",
+          "level": "School to graduate",
+          "lede": "From a fair coin to Bayesian inference, with simulations you can run.",
+          "topics": [
+            "Counting, conditioning and Bayes' rule",
+            "Random variables and common distributions",
+            "Law of large numbers and the central limit theorem",
+            "Estimation and hypothesis tests",
+            "Bayesian and variational inference"
+          ],
+          "why": "I've implemented expectation-maximisation, variational inference and Gaussian-process regression."
+        },
+        {
+          "id": "stochastics",
+          "name": "Stochastic Calculus",
+          "level": "Advanced undergraduate and graduate",
+          "lede": "What calculus becomes when the path never stops shaking.",
+          "topics": [
+            "Markov chains and martingales",
+            "Brownian motion",
+            "Itô's formula",
+            "Stochastic differential equations",
+            "Simulating SDEs in Python"
+          ],
+          "why": "I'm taking Stochastic Analysis in Padova, and I built SDE-based generative models as a research assistant with the University of Southampton."
+        },
+        {
+          "id": "geometry",
+          "name": "Geometry & Topology",
+          "level": "Undergraduate",
+          "lede": "Curves, surfaces and curvature, and why a mug is a doughnut.",
+          "topics": [
+            "Curves and surfaces",
+            "Gaussian curvature and geodesics",
+            "Manifolds and tangent spaces",
+            "First ideas in topology",
+            "Persistent homology for data"
+          ],
+          "why": "I'm taking Differential Geometry in Padova and have used persistent homology to classify shapes."
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "rooms": [
+        {
+          "id": "optimal-transport",
+          "name": "Optimal Transport",
+          "level": "Graduate",
+          "lede": "The cheapest way to turn one pile into another. This hallway joins the maths wing to the ML wing, and so does the subject.",
+          "topics": [
+            "Monge and Kantorovich problems",
+            "Wasserstein distance",
+            "Couplings and displacement interpolation",
+            "Sinkhorn and minibatch OT",
+            "OT inside flow matching"
+          ],
+          "why": "My traffic-forecasting model for Padova is an optimal-transport flow."
+        },
+        {
+          "id": "machine-learning",
+          "name": "Machine Learning",
+          "level": "Beginner to graduate",
+          "lede": "Look at the data, choose a model, and find out honestly whether it works.",
+          "topics": [
+            "Regression and classification",
+            "SVMs, trees and ensembles",
+            "Clustering and dimensionality reduction",
+            "Cross-validation and honest evaluation",
+            "Course projects and Kaggle-style challenges"
+          ],
+          "why": "My entry finished first on the final leaderboard of my Machine Learning course challenge in Padova."
+        },
+        {
+          "id": "deep-learning",
+          "name": "Deep Learning with PyTorch",
+          "level": "Beginner to graduate",
+          "lede": "Build the network, watch the loss go down, and know why it did.",
+          "topics": [
+            "Tensors and autograd",
+            "Backpropagation and optimisers",
+            "Convolutional networks",
+            "Training, debugging and regularisation",
+            "Reading a paper and implementing it"
+          ],
+          "why": "The Computer Engineering faculty in Isfahan chose me to teach this as an online course in 2021 and 2022."
+        },
+        {
+          "id": "transformers",
+          "name": "Transformers & NLP",
+          "level": "Intermediate to graduate",
+          "lede": "Work out who is paying attention to whom, one matrix at a time.",
+          "topics": [
+            "Attention from scratch",
+            "Encoders, decoders and embeddings",
+            "Vision Transformers",
+            "Fine-tuning BERT and T5",
+            "Sentiment, summarisation and extraction"
+          ],
+          "why": "I've built a Vision Transformer from scratch, used T5 for summarisation, and worked on BERT-based text extraction as an ML intern."
+        },
+        {
+          "id": "generative-models",
+          "name": "Generative Models",
+          "level": "Graduate",
+          "lede": "Start from noise, end with a picture. This is my research home.",
+          "topics": [
+            "VAEs and GANs",
+            "Normalising flows",
+            "Diffusion: DDPM and DDIM",
+            "Score-based SDEs",
+            "Flow matching"
+          ],
+          "why": "My B.Sc. thesis on generative image enhancement was graded 20/20, and it's still what I do most of my research on."
+        },
+        {
+          "id": "reinforcement-learning",
+          "name": "Reinforcement Learning & AI",
+          "level": "Undergraduate",
+          "lede": "Teach a robot to find the exit without telling it the way.",
+          "topics": [
+            "Markov decision processes",
+            "Value and policy iteration",
+            "Q-learning",
+            "Search and heuristics",
+            "Genetic algorithms"
+          ],
+          "why": "I've built Q-learning agents, value iteration for large grid worlds, and genetic algorithms."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Programming & TOEFL",
+      "rooms": [
+        {
+          "id": "python",
+          "name": "Python",
+          "level": "Complete beginner to scientific",
+          "lede": "From your first loop to code you'd be happy to show someone.",
+          "topics": [
+            "First steps in programming",
+            "Functions, classes and clean code",
+            "NumPy, pandas and plotting",
+            "Scientific Python and notebooks",
+            "Homework and project help"
+          ],
+          "why": "It's the language I work in every day, with PyTorch, JAX and scikit-learn."
+        },
+        {
+          "id": "java",
+          "name": "Java & Algorithms",
+          "level": "Beginner to undergraduate",
+          "lede": "Objects, data structures and sorting, served hot.",
+          "topics": [
+            "Object-oriented design",
+            "Generics and collections",
+            "Data structures",
+            "Sorting, searching and complexity",
+            "Concurrency and exceptions"
+          ],
+          "why": "I was the teaching assistant for Advanced Programming in Java, running labs and grading homework."
+        },
+        {
+          "id": "toefl",
+          "name": "TOEFL",
+          "level": "Intermediate to advanced",
+          "lede": "Put the headset on, start the clock, and get used to both.",
+          "topics": [
+            "Reading: everyday texts and academic passages",
+            "Listening: conversations, announcements and talks",
+            "Speaking: listen and repeat, and the interview",
+            "Writing: sentences, emails and academic discussion",
+            "Timed practice tests and a study plan"
+          ],
+          "why": "I scored 113 out of 120 on the TOEFL iBT, so I know the test from your side of the desk."
+        }
+      ]
+    }
+  ],
+  "visitors": {
+    "leibniz": {
+      "name": "Gottfried Leibniz",
+      "line": "Stretched the S of “summa” into the integral sign in 1675."
+    },
+    "cayley": {
+      "name": "Arthur Cayley",
+      "line": "His 1858 memoir gave matrices an algebra of their own."
+    },
+    "kolmogorov": {
+      "name": "Andrey Kolmogorov",
+      "line": "Put probability on axioms in 1933."
+    },
+    "ito": {
+      "name": "Kiyosi Itô",
+      "line": "Found the extra term the chain rule grows when the path is random."
+    },
+    "mirzakhani": {
+      "name": "Maryam Mirzakhani",
+      "line": "Fields Medal, 2014. She worked by drawing on huge sheets of paper on the floor."
+    },
+    "monge": {
+      "name": "Gaspard Monge",
+      "line": "Asked in 1781 for the cheapest way to move a pile of earth."
+    },
+    "rosenblatt": {
+      "name": "Frank Rosenblatt",
+      "line": "His perceptron learned to draw a line between two classes in 1958."
+    },
+    "turing": {
+      "name": "Alan Turing",
+      "line": "Asked “Can machines think?” in 1950."
+    },
+    "langevin": {
+      "name": "Paul Langevin",
+      "line": "His 1908 equation for a jittering particle now helps computers draw pictures."
+    },
+    "bellman": {
+      "name": "Richard Bellman",
+      "line": "The value of a square is its reward plus the value of the best next square."
+    },
+    "lovelace": {
+      "name": "Ada Lovelace",
+      "line": "Published an algorithm for a computer in 1843, before the computer was ever built."
+    },
+    "johnson": {
+      "name": "Samuel Johnson",
+      "line": "Spent about eight years on his Dictionary of the English Language, published in 1755."
+    },
+    "khayyam": {
+      "name": "Omar Khayyam",
+      "line": "Solved cubic equations by crossing conic sections, and is better known for his poems."
+    }
+  }
+}
