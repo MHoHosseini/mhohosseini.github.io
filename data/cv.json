@@ -31,7 +31,7 @@
           "location": "Isfahan, Iran",
           "details": [
             "Thesis: image enhancement via generative modeling in accessibility systems — graded 20/20.",
-            "Thesis & internship advisor: Dr. Mahvash Mohammadi.",
+            "Thesis & internship advisor: Dr. Mahvash Mohammadi. Thesis examiner: Dr. Rezaie.",
             "Transferred from Electrical Engineering to Computer Engineering in Sep 2019."
           ],
           "todo": false
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "title": "Selected Projects",
+      "title": "Projects",
       "type": "timeline",
       "items": [
         {
@@ -79,7 +79,8 @@
           "location": "",
           "details": [
             "Long-horizon traffic forecasting for 66 sensors in Padova, posed generatively since MAE is minimized by the conditional median.",
-            "Seasonal anchor and shared Transformer trunk, with a median-aligned residual head and an optimal-transport conditional flow-matching head.",
+            "Hybrid model: a seasonal anchor baseline and a shared Transformer trunk across sensors, with a median-aligned (L1) residual head.",
+            "Generative head trained with optimal-transport conditional flow matching (1-D minibatch OT pairing), solved in a few Euler steps.",
             "Per-cell median of sampled trajectories, with honest-holdout arbitration and stacking over five seeds."
           ],
           "todo": false
@@ -91,8 +92,20 @@
           "location": "",
           "details": [
             "Non-parallel voice conversion: a 7.8M-parameter DiT generator on frozen WavLM content and ECAPA speaker embeddings.",
-            "Compared flow matching, OT-CFM, MeanFlow, diffusion (DDIM) and Schrödinger-bridge matching on one backbone at equal compute.",
-            "Information perturbation and classifier-free guidance for disentanglement; 5.6% WER vs. 19.8% for the kNN-VC baseline."
+            "Compared flow matching, OT-CFM, MeanFlow, diffusion (DDIM) and Schrödinger-bridge matching on one backbone at equal NFE (number of function evaluations).",
+            "Information perturbation and classifier-free guidance for disentanglement; 5.6% WER vs. 19.8% for the kNN-VC baseline, with smooth speaker morphing."
+          ],
+          "todo": false
+        },
+        {
+          "period": "",
+          "title": "Generative Models for Time Series",
+          "org": "Remote, with Dr. S. Barak (University of Southampton)",
+          "location": "",
+          "details": [
+            "Enhancing Meta-Learning Retail Forecasting with Diffusion: proposed generative features for forecasting, reaching state-of-the-art results.",
+            "Showed that score-based generative features outperform deep-learning and classical statistical features in robustness and explainability.",
+            "Boosting the SDE Framework of Generative Models towards Time-Series Data: bridging mechanisms tailored to time series."
           ],
           "todo": false
         },
@@ -112,7 +125,8 @@
           "org": "University of Isfahan — Research & Presentation Methods course",
           "location": "",
           "details": [
-            "Survey and presentations on black-box and stochastic variational inference; implemented mean-field and automatic-differentiation VI."
+            "Survey and presentations on black-box and stochastic variational inference; implemented mean-field and automatic-differentiation VI.",
+            "Worked with implicit reparameterization of gradients."
           ],
           "todo": false
         },
@@ -241,8 +255,18 @@
       "items": [
         "Optimal transport and the geometry of probability distributions",
         "Differential geometry & functional analysis in machine learning",
-        "Stochastic differential equations — geometry and analysis",
-        "Generative models: diffusion, flow matching, normalizing flows"
+        "Stochastic calculus and stochastic differential equations — geometry and analysis",
+        "Generative and probabilistic machine learning: diffusion, flow matching, normalizing flows",
+        "Computer vision"
+      ]
+    },
+    {
+      "title": "Certifications & MOOCs",
+      "type": "skills",
+      "groups": [
+        { "label": "Machine Learning & AI", "items": ["Deep Learning Specialization (DeepLearning.AI)", "Machine Learning (Stanford)", "Deep Learning (NYU)", "Learning from Data (Caltech)", "Machine Intelligence (Waterloo)", "Artificial Intelligence (IPM)", "Intro to Machine Learning (Kaggle)", "Intermediate Machine Learning (Kaggle)", "Feature Engineering (Kaggle)", "Sharif Neuroscience (SNS)"] },
+        { "label": "Probability", "items": ["Probabilistic Graphical Models Specialization (Stanford)", "Probabilistic Machine Learning (Tübingen)", "Probabilistic Systems (MIT)", "Probability (Harvard)", "Probability Theory (Max Planck)", "Stochastic Processes (Leipzig)"] },
+        { "label": "Mathematics", "items": ["Analysis I (AUT)", "Analysis II (AUT)", "Topology (SUT)", "Algebra (Harvard)", "Abstract Linear Algebra (SUT)"] }
       ]
     },
     {
@@ -250,8 +274,12 @@
       "type": "skills",
       "groups": [
         { "label": "Programming", "items": ["Python", "Java", "C++"] },
-        { "label": "Frameworks", "items": ["PyTorch", "PyTorch Lightning", "JAX", "TensorFlow", "Scikit-Learn"] },
-        { "label": "Generative Models", "items": ["Diffusion & score-based models", "Flow matching", "Normalizing flows", "Variational models"] },
+        { "label": "Frameworks & Libraries", "items": ["PyTorch", "PyTorch Lightning", "GPyTorch", "TensorFlow Probability", "TensorFlow", "JAX", "Scikit-Learn"] },
+        { "label": "Generative Models", "items": ["Diffusion & score-based models", "Flow matching", "Normalizing flows", "Energy-based models", "Variational models"] },
+        { "label": "Statistical Inference", "items": ["Belief propagation", "Markov chain Monte Carlo", "Variational inference"] },
+        { "label": "Machine Learning", "items": ["Reinforcement learning", "Support vector machines", "Probabilistic graphical models", "Gaussian processes"] },
+        { "label": "Deep Learning", "items": ["Autoencoders", "CNN", "RNN", "GNN", "LSTM", "Attention models", "Transformers"] },
+        { "label": "Dimensionality Reduction", "items": ["PCA", "LDA", "Isomap", "LLE", "t-SNE", "ICA"] },
         { "label": "Mathematics", "items": ["Analysis & functional analysis", "Differential geometry", "Probability & stochastic calculus", "Optimal transport"] }
       ]
     },

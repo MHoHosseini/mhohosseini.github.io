@@ -5,7 +5,7 @@
       "title": "Deep Learning with PyTorch",
       "role": "Instructor",
       "institution": "University of Isfahan",
-      "format": "Online course",
+      "format": "Online course, Aug 2021 — Mar 2022",
       "image": "dl.png",
       "importance": 1,
       "summary": "Designed and taught an online course introducing deep learning end-to-end in PyTorch — from automatic differentiation and optimization to convolutional, sequence, and generative models.",
@@ -14,7 +14,7 @@
         "Optimization, regularization & training dynamics",
         "Convolutional networks for vision",
         "Sequence models & attention",
-        "Introduction to generative models"
+        "Generative models (VAEs, GANs, normalizing flows) & deep equilibrium models"
       ],
       "materials": []
     },
@@ -23,7 +23,7 @@
       "title": "Advanced Programming Concepts (Java)",
       "role": "Teaching Assistant",
       "institution": "University of Isfahan",
-      "format": "Undergraduate course",
+      "format": "Undergraduate course, Spring 2021",
       "image": "apj.png",
       "importance": 2,
       "summary": "Teaching assistant for an undergraduate course on advanced programming in Java — object-oriented design, data structures, and software-engineering practice.",

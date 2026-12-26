@@ -63,14 +63,13 @@
     "github": "https://github.com/MHoHosseini",
     "twitter": "https://x.com/Xaocyc",
     "scholar": "",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/m-ho-hosseini/",
     "orcid": ""
   },
   "social_notes": {
     "twitter": "Handle 'Xaocyc' was carried over from the previous config — confirm or remove.",
     "github": "Set to the owner's GitHub (MHoHosseini) — confirm it is the intended public profile.",
     "scholar": "Add a Google Scholar profile URL when available.",
-    "linkedin": "Add a LinkedIn URL when available.",
     "orcid": "Add an ORCID iD when available."
   },
   "cv_pdf": "assets/cv/Curriculum_Vitae.pdf",

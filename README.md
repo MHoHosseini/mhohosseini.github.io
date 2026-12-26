@@ -251,7 +251,7 @@ Nothing below was invented; uncertain facts were left blank or clearly flagged.
 - [ ] **Socials** in `data/site.json`:
   - [ ] GitHub is set to `MHoHosseini` — confirm it’s your public profile.
   - [ ] X/Twitter is `Xaocyc` (carried over from the old config) — keep or remove.
-  - [ ] Add Google **Scholar**, **LinkedIn**, **ORCID** URLs (blank = hidden).
+  - [ ] Add Google **Scholar**, **ORCID** URLs (blank = hidden).
 - [ ] **CV placeholders** (`data/cv.json`, dashed “to add” items): graduate
       study, advisor/lab, awards/honors, exact dates, and confirm **Languages**
       (Persian / English levels are guesses).
