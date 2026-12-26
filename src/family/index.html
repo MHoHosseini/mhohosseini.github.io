@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101d42">
+<title>دفتر خانه</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="daftar.css">
+</head>
+<body data-scene="book" data-state="closed">
+<header class="bar" id="bar" hidden>
+  <nav aria-label="بخش‌ها">
+    <button type="button" data-go="book">کتاب</button>
+    <button type="button" data-go="board">یخچال</button>
+    <button type="button" data-go="write">نوشتن</button>
+  </nav>
+  <div class="who"><span id="who"></span><button type="button" data-act="logout">خروج</button></div>
+</header>
+
+<main>
+  <section class="scene scene-book" id="scene-book" aria-label="کتاب">
+    <div class="book" id="book"></div>
+    <div class="turn" id="turn" hidden>
+      <button type="button" data-act="prev"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8H36M29 2C31 6 33 7.500 37 8C33 8.500 31 10 29 14"/></svg><span>برگ پیش</span></button>
+      <output id="folio"></output>
+      <button type="button" data-act="next"><span>برگ بعد</span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H4M11 2C9 6 7 7.500 3 8C7 8.500 9 10 11 14"/></svg></button>
+    </div>
+  </section>
+  <section class="scene scene-board" id="scene-board" aria-label="یادداشت‌های یخچال" hidden></section>
+  <section class="scene scene-write" id="scene-write" aria-label="نوشتن" hidden></section>
+</main>
+<p class="say" id="say" role="status" aria-live="polite"></p>
+<noscript>برای باز شدن دفتر، جاوااسکریپت مرورگر را روشن کنید.</noscript>
+<script>window.DAFTAR = { endpoint: "__ENDPOINT__" };</script>
+<!--PREVIEW-->
+<script src="ornament.js"></script>
+<script src="daftar.js"></script>
+</body>
+</html>

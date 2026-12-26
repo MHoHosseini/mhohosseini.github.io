@@ -18,6 +18,7 @@ import json
 import re
 import html
 import shutil
+import sys
 from pathlib import Path
 from datetime import date, datetime
 
@@ -1007,6 +1008,42 @@ ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n"
 
 
 # --------------------------------------------------------------------------- #
+#  Unlisted notebook (src/family): no menu, sitemap or robots.txt entry.
+#  Names, codes and the link key live in private/ (gitignored) and in the
+#  Google Apps Script; the published page contains none of them.
+# --------------------------------------------------------------------------- #
+def build_family(preview=False):
+    cfg = load("family")
+    src, out = SRC / "family", OUT / cfg["path"]
+    out.mkdir(parents=True, exist_ok=True)
+    page = (src / "index.html").read_text(encoding="utf-8").replace("__ENDPOINT__", esc_attr(cfg["endpoint"]))
+
+    private = ROOT / "private" / "family.json"
+    if private.exists():
+        conf = json.loads(private.read_text(encoding="utf-8"))
+        script = (src / "backend.gs").read_text(encoding="utf-8").replace(
+            "__CONFIG__", json.dumps(conf, ensure_ascii=False, indent=2))
+        (private.parent / "Code.gs").write_text(script, encoding="utf-8", newline="\n")
+        if preview:   # python build.py --preview : the same script, run inside the browser
+            sample = private.parent / "sample.json"
+            js = ("(function(){\n" + (src / "preview-services.js").read_text(encoding="utf-8")
+                  + "\nvar G=makeServices(localStorage);var PropertiesService=G.PropertiesService,LockService=G.LockService,"
+                    "ContentService=G.ContentService,Utilities=G.Utilities,SpreadsheetApp=G.SpreadsheetApp;\n"
+                  + script
+                  + "\nif(!localStorage.getItem('preview_sheets')){sheet().getRange(2,1,1,1);var S="
+                  + (sample.read_text(encoding="utf-8") if sample.exists() else "[]")
+                  + ";S.forEach(function(d,i){sheet().getRange(i+2,1,1,7).setValues([[d.id,'','','','',d.created,JSON.stringify(d)]])})}\n"
+                    "window.DAFTAR.preview=function(q){return new Promise(function(ok){setTimeout(function(){"
+                    "ok(JSON.parse(doPost({postData:{contents:JSON.stringify(q)}}).text))},450)})};\n})();\n")
+            (out / "preview.js").write_text(js, encoding="utf-8")
+            page = page.replace("<!--PREVIEW-->", '<script src="preview.js"></script>')
+    page = page.replace("<!--PREVIEW-->\n", "")
+    (out / "index.html").write_text(page, encoding="utf-8")
+    for name in ("daftar.css", "daftar.js", "ornament.js", "icon.svg"):
+        shutil.copy2(src / name, out / name)
+
+
+# --------------------------------------------------------------------------- #
 #  Build
 # --------------------------------------------------------------------------- #
 def write(path, content):
@@ -1046,6 +1083,8 @@ def main():
         newer = BLOG[i - 1] if i > 0 else None
         older = BLOG[i + 1] if i < len(BLOG) - 1 else None
         write(f"blog/{p['slug']}/index.html", page_blog_post(p, newer, older))
+
+    build_family(preview="--preview" in sys.argv)
 
     # ---- static files ----
     write("favicon.svg", FAVICON)

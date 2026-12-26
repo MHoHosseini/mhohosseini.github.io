@@ -15,3 +15,6 @@ Thumbs.db
 .vscode/
 __pycache__/
 *.pyc
+
+# Private settings: never commit
+private/
